@@ -5,6 +5,7 @@
 
 #include "data_hub_amr.h"
 #include "data_structure_amr.h"
+#include "data_structure_oct.h"
 
 #ifndef SERIAL_MODE
 #include "comm_mpi.h"
@@ -68,6 +69,14 @@ class LibytProcessControl {
 
   // Amr data structure
   DataStructureAmr data_structure_amr_;
+
+  // Oct data structure
+  DataStructureOct data_structure_oct_;
+
+  // Process control check points for the oct-based AMR path
+  bool oct_parameters_set_ = false;
+  bool get_octs_ptr_ = false;
+  bool get_oct_data_ptr_ = false;
 
   // Singleton methods
   LibytProcessControl(const LibytProcessControl& other) = delete;

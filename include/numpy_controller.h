@@ -26,6 +26,11 @@ NumPyStatus InitializeNumPy();
 PyObject* ArrayToNumPyArray(int dim, npy_intp* npy_dim, yt_dtype data_dtype,
                             void* data_ptr, bool readonly = false,
                             bool owned_by_python = false);
+/** Create a non-owning, read-only strided numpy array wrapping an external buffer.
+ *  The caller is responsible for keeping the buffer alive at least until the
+ *  numpy array is garbage-collected (or until CleanUp frees it). */
+PyObject* StridedArrayFromData(int nd, npy_intp* dims, npy_intp* strides,
+                                yt_dtype dtype, void* data_ptr);
 NumPyArray GetNumPyArrayInfo(PyObject* py_array);
 }  // namespace numpy_controller
 

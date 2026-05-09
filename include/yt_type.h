@@ -34,6 +34,7 @@ typedef enum yt_dtype {
 #include "yt_type_array.h"
 #include "yt_type_field.h"
 #include "yt_type_grid.h"
+#include "yt_type_oct.h"
 #include "yt_type_param_libyt.h"
 #include "yt_type_param_yt.h"
 #include "yt_type_particle.h"

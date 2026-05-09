@@ -51,6 +51,34 @@ PyObject* numpy_controller::ArrayToNumPyArray(int dim, npy_intp* npy_dim,
 
 //-------------------------------------------------------------------------------------------------------
 // Namespace     : numpy_controller
+// Function name : StridedArrayFromData
+//
+// Notes         :  1. Create a non-owning, read-only numpy array with explicit strides.
+//                  2. Suitable for wrapping DataArrayBlock (Dyablo oct path) where layout
+//                     differs from C or Fortran contiguous.
+//                  3. All NumPy C API calls are centralised here to avoid the
+//                     PY_ARRAY_UNIQUE_SYMBOL issue in other translation units.
+//-------------------------------------------------------------------------------------------------------
+PyObject* numpy_controller::StridedArrayFromData(int nd, npy_intp* dims, npy_intp* strides,
+                                                  yt_dtype dtype, void* data_ptr) {
+  int npy_dtype = dtype_utilities::YtDtype2NumPyDtype(dtype);
+  PyArray_Descr* descr = PyArray_DescrFromType(npy_dtype);
+  if (descr == nullptr) {
+    return nullptr;
+  }
+  // PyArray_NewFromDescr steals descr; flags=NPY_ARRAY_WRITEABLE is the minimum
+  // required for a well-formed mutable array; we clear it immediately after.
+  PyObject* arr = PyArray_NewFromDescr(&PyArray_Type, descr, nd, dims, strides,
+                                       data_ptr, NPY_ARRAY_WRITEABLE, /*obj=*/nullptr);
+  if (arr != nullptr) {
+    PyArray_CLEARFLAGS((PyArrayObject*)arr, NPY_ARRAY_WRITEABLE);
+    PyArray_CLEARFLAGS((PyArrayObject*)arr, NPY_ARRAY_OWNDATA);
+  }
+  return arr;
+}
+
+//-------------------------------------------------------------------------------------------------------
+// Namespace     : numpy_controller
 // Function name : GetNumPyArrayInfo
 //
 // Notes         :  1. Parse the numpy array info and return it.

@@ -38,6 +38,10 @@ typedef struct yt_field {
   const char** field_name_alias;  /*!< A list of field name alias */
   const char* field_display_name; /*!< Field display name */
 
+  /** Index of this field's data column in the oct DataArrayBlock
+   *  (second axis). Set to -1 (default) for the patch-based AMR path. */
+  int var_index;
+
   /** Derived function */
   void (*derived_func)(const int, const long*, const char*, yt_array*);
 
@@ -54,6 +58,7 @@ typedef struct yt_field {
     num_field_name_alias = 0;
     field_name_alias = nullptr;
     field_display_name = nullptr;
+    var_index = -1;
     derived_func = nullptr;
   }
 #endif  // #ifdef __cplusplus

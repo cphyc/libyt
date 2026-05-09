@@ -40,6 +40,12 @@ int yt_set_UserParameterDouble(const char* key, const int n, const double* input
 int yt_set_UserParameterString(const char* key, const char* input);                       /*!< \ingroup api_yt_set_UserParameter */
 int yt_commit();                                                                          /*!< \ingroup api_yt_commit */
 int yt_free();                                                                            /*!< \ingroup api_yt_free */
+
+// For oct-based AMR (e.g. Dyablo)
+int yt_set_OctParameters(yt_param_oct* param_oct);  /*!< \ingroup api_yt_set_OctParameters */
+int yt_get_OctsPtr(yt_oct** octs_local);            /*!< \ingroup api_yt_get_OctsPtr */
+int yt_get_OctDataPtr(void* data_ptr, yt_dtype dtype); /*!< \ingroup api_yt_get_OctDataPtr */
+
 int yt_run_FunctionArguments(const char* function_name, int argc, ...);                   /*!< \ingroup api_yt_run_Function */
 int yt_run_Function(const char* function_name);                                           /*!< \ingroup api_yt_run_Function */
 int yt_run_InteractiveMode(const char* flag_file_name);                                   /*!< \ingroup api_yt_run_InteractiveMode */

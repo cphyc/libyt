@@ -1,3 +1,4 @@
+#include "data_structure_oct.h"
 #include "function_info.h"
 #include "libyt.h"
 #include "libyt_process_control.h"
@@ -42,6 +43,9 @@ int yt_free() {
   // Free resource allocated for data structure amr
   LibytProcessControl::Get().data_structure_amr_.CleanUp();
 
+  // Free resource allocated for data structure oct
+  LibytProcessControl::Get().data_structure_oct_.CleanUp();
+
 #ifndef USE_PYBIND11
   // Reset data in libyt module
   PyDict_Clear(LibytProcessControl::Get().py_param_yt_);
@@ -79,6 +83,9 @@ int yt_free() {
   LibytProcessControl::Get().get_grids_ptr_ = false;
   LibytProcessControl::Get().commit_grids_ = false;
   LibytProcessControl::Get().need_free_ = false;
+  LibytProcessControl::Get().oct_parameters_set_ = false;
+  LibytProcessControl::Get().get_octs_ptr_ = false;
+  LibytProcessControl::Get().get_oct_data_ptr_ = false;
   LibytProcessControl::Get().param_libyt_.counter++;
 
   return YT_SUCCESS;

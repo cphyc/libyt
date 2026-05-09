@@ -88,3 +88,29 @@ else ()
     TestDataStructureAmr PUBLIC gtest_main ${Python_LIBRARIES} Python::NumPy yt
   )
 endif ()
+
+# Test Data Structure Oct
+if (NOT SERIAL_MODE)
+  add_executable(TestDataStructureOctWithCommMpi test_data_structure_oct.cpp)
+  target_include_directories(
+    TestDataStructureOctWithCommMpi PUBLIC ${MPI_CXX_INCLUDE_DIRS} ${Python_INCLUDE_DIRS}
+                                           ${CMAKE_SOURCE_DIR}/include
+  )
+  target_link_libraries(
+    TestDataStructureOctWithCommMpi
+    PUBLIC
+      gtest_main
+      MPI::MPI_CXX
+      ${Python_LIBRARIES}
+      Python::NumPy
+      yt
+  )
+else ()
+  add_executable(TestDataStructureOct test_data_structure_oct.cpp)
+  target_include_directories(
+    TestDataStructureOct PUBLIC ${Python_INCLUDE_DIRS} ${CMAKE_SOURCE_DIR}/include
+  )
+  target_link_libraries(
+    TestDataStructureOct PUBLIC gtest_main ${Python_LIBRARIES} Python::NumPy yt
+  )
+endif ()

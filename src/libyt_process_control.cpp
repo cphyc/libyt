@@ -46,6 +46,11 @@ LibytProcessControl::LibytProcessControl() {
   commit_grids_ = false;
   need_free_ = false;
 
+  // Check points for oct-based AMR path
+  oct_parameters_set_ = false;
+  get_octs_ptr_ = false;
+  get_oct_data_ptr_ = false;
+
   py_param_yt_ = nullptr;
   py_param_user_ = nullptr;
   py_libyt_info_ = nullptr;

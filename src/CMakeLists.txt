@@ -26,6 +26,7 @@ add_library(
   comm_mpi_rma.cpp
   data_hub_amr.cpp
   data_structure_amr.cpp
+  data_structure_oct.cpp
   dtype_utilities.cpp
   function_info.cpp
   init_libyt_module.cpp
@@ -47,6 +48,8 @@ add_library(
   yt_free.cpp
   yt_get_FieldsPtr.cpp
   yt_get_GridsPtr.cpp
+  yt_get_OctDataPtr.cpp
+  yt_get_OctsPtr.cpp
   yt_get_ParticlesPtr.cpp
   yt_getGridInfo.cpp
   yt_initialize.cpp
@@ -54,6 +57,7 @@ add_library(
   yt_run_InteractiveMode.cpp
   yt_run_JupyterKernel.cpp
   yt_run_ReloadScript.cpp
+  yt_set_OctParameters.cpp
   yt_set_Parameters.cpp
   yt_set_UserParameter.cpp
 )
@@ -125,6 +129,7 @@ set(LIBYT_PUBLIC_HEADER
     "${PROJECT_SOURCE_DIR}/include/yt_type_particle.h;"
     "${PROJECT_SOURCE_DIR}/include/yt_type_array.h;"
     "${PROJECT_SOURCE_DIR}/include/yt_macro.h;"
+    "${PROJECT_SOURCE_DIR}/include/yt_type_oct.h;"
 )
 set_target_properties(
   yt
